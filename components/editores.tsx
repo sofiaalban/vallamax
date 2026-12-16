@@ -131,7 +131,7 @@ export function EditorCotizacion({ accion, clientes, vallas, config, hoy, client
         <legend className="etiqueta">¿Qué quiere el cliente?</legend>
         <div className="flex flex-wrap gap-2">
           {(Object.entries(MODALIDADES) as [Modalidad, string][]).map(([v, t]) => (
-            <label key={v} className={`cursor-pointer rounded-md border px-4 pt-2.5 pb-2 font-medium has-focus-visible:outline-3 has-focus-visible:outline-azul-tinta ${modalidad === v ? "border-via bg-verde-suave text-via" : "border-borde"}`}>
+            <label key={v} className={`cursor-pointer rounded-md border px-4 pt-2.5 pb-2 font-medium has-focus-visible:outline-3 has-focus-visible:outline-azul-tinta ${modalidad === v ? "border-via bg-azul-suave text-via" : "border-borde"}`}>
               <input type="radio" name="modalidad" value={v} checked={modalidad === v} onChange={() => setModalidad(v)} className="mr-2 accent-via" />{t}
             </label>
           ))}

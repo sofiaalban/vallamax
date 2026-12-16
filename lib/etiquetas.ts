@@ -33,7 +33,7 @@ export const CERTIFICADOS: Record<string, string> = { no_requiere: "No requiere"
 /** Labels and tone for every state badge. The text always carries the meaning; color only helps. */
 export type Tono = "verde" | "amarillo" | "rojo" | "azul" | "gris";
 export const ESTADOS: Record<string, [string, Tono]> = {
-  disponible: ["Disponible", "azul"], alquilada: ["Alquilada", "verde"], mantenimiento: ["Mantenimiento", "amarillo"], reservada: ["Reservada", "amarillo"],
+  disponible: ["Disponible", "verde"], alquilada: ["Alquilada", "azul"], mantenimiento: ["Mantenimiento", "amarillo"], reservada: ["Reservada", "amarillo"],
   inactiva: ["Inactiva", "gris"], borrador: ["Borrador", "gris"], enviada: ["Enviada", "azul"], aprobada: ["Aprobada", "verde"], rechazada: ["Rechazada", "rojo"],
   vencida: ["Vencida", "rojo"], programado: ["Programado", "gris"], vigente: ["Vigente", "verde"], por_vencer: ["Por vencer", "amarillo"],
   finalizado: ["Finalizado", "gris"], cancelado: ["Cancelado", "rojo"], programada: ["Programada", "gris"], pendiente: ["Pendiente", "azul"],

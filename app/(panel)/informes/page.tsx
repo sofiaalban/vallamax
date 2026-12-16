@@ -17,7 +17,7 @@ export default async function Informes({ searchParams }: { searchParams: Busqued
       <a className="btn" href={`/api/informes?${url}`} download>Descargar CSV</a>
       <a className="btn btn-primario" href={`/imprimir/informe?${url}`} target="_blank">Imprimir o PDF</a></>}>
       <nav aria-label="Tipo de informe" className="flex flex-wrap gap-2">
-        {(Object.keys(INFORMES) as ClaveInforme[]).map((k) => <Link key={k} href={`/informes?tipo=${k}&desde=${f.desde}&hasta=${f.hasta}`} aria-current={k === f.tipo ? "page" : undefined} className={`btn btn-corto ${k === f.tipo ? "border-via bg-verde-suave text-via" : ""}`}>{INFORMES[k].titulo}</Link>)}
+        {(Object.keys(INFORMES) as ClaveInforme[]).map((k) => <Link key={k} href={`/informes?tipo=${k}&desde=${f.desde}&hasta=${f.hasta}`} aria-current={k === f.tipo ? "page" : undefined} className={`btn btn-corto ${k === f.tipo ? "border-via bg-azul-suave text-via" : ""}`}>{INFORMES[k].titulo}</Link>)}
       </nav>
       <Panel titulo={informe.titulo} accion={<span className="text-sm text-gris">{INFORMES[f.tipo].detalle}</span>}>
         <form className="mb-5 flex flex-wrap items-end gap-3">

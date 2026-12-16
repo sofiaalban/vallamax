@@ -1,28 +1,28 @@
 @import "tailwindcss";
 @import "@fontsource-variable/overpass";
 
-/* Palette from the Colombian road: green guide sign, yellow lane line, asphalt, Pasto's mist.
+/* Palette from the VallaMáx logo: its blue and its yellow, with cool neutrals around them.
    Overpass descends from Highway Gothic, the typeface of road signs. */
 @theme {
   --font-sans: "Overpass Variable", system-ui, sans-serif;
-  --color-via: #0b5d3f;
-  --color-via-oscura: #084731;
-  --color-linea: #f6b900;
-  --color-asfalto: #1f2a26;
-  --color-gris: #56635d;
-  --color-borde: #d3dbd7;
-  --color-niebla: #f0f4f2;
-  --color-verde-suave: #dcf0e6;
-  --color-verde-tinta: #0b5d3f;
-  --color-amarillo-suave: #fdf0c8;
-  --color-amarillo-tinta: #6b4a00;
+  --color-via: #3d3f94;
+  --color-via-oscura: #2c2d70;
+  --color-linea: #fff114;
+  --color-asfalto: #1c1d36;
+  --color-gris: #585a73;
+  --color-borde: #d5d6e4;
+  --color-niebla: #f2f3f9;
+  --color-verde-suave: #d9f0e3;
+  --color-verde-tinta: #0a5c3b;
+  --color-amarillo-suave: #fff8b8;
+  --color-amarillo-tinta: #5e4c00;
   --color-rojo-suave: #fbe0dc;
   --color-rojo-tinta: #a3271a;
-  --color-azul-suave: #dde9f7;
-  --color-azul-tinta: #1d4f8c;
-  --color-gris-suave: #e6ebe8;
-  --color-serie-1: #12805f;
-  --color-serie-2: #c98500;
+  --color-azul-suave: #e3e4f6;
+  --color-azul-tinta: #3d3f94;
+  --color-gris-suave: #e8e9f1;
+  --color-serie-1: #5153b4;
+  --color-serie-2: #b98a00;
 }
 
 @layer base {

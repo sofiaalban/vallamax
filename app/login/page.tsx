@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Formulario } from "@/components/formulario";
+import { Logo } from "@/components/logo";
 import { ingresar, salir } from "@/lib/acciones/sistema";
 import { type Busqueda, texto } from "@/lib/datos";
 
@@ -12,8 +13,8 @@ export default async function Login({ searchParams }: { searchParams: Busqueda }
       <div className="w-full max-w-md">
         {/* The form is the billboard. */}
         <div className="rounded-lg border-4 border-linea bg-white p-6 sm:p-8">
-          <h1 className="text-4xl font-extrabold text-via">Vallamax</h1>
-          <p className="mt-1 mb-6 text-gris">Vallas, clientes y pagos en un solo lugar</p>
+          <h1><Logo clase="w-full" /></h1>
+          <p className="mt-2 mb-6 text-center text-gris">Vallas, clientes y pagos en un solo lugar</p>
           {inactivo ? (
             <form action={salir}>
               <p className="mb-4">Tu usuario todavía no está activo. Pide a un administrador que lo active.</p>
@@ -26,7 +27,7 @@ export default async function Login({ searchParams }: { searchParams: Busqueda }
             </Formulario>
           )}
         </div>
-        <div aria-hidden="true" className="flex h-20 justify-around px-16"><span className="w-3 bg-asfalto/70" /><span className="w-3 bg-asfalto/70" /></div>
+        <div aria-hidden="true" className="flex h-20 justify-around px-16"><span className="w-3 bg-white/80" /><span className="w-3 bg-white/80" /></div>
       </div>
     </main>
   );

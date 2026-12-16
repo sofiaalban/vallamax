@@ -15,7 +15,7 @@ interface Rendimiento { valla_id: string; codigo: string; nombre: string; ocupac
 
 function Cifra({ titulo, valor, nota, alerta, href }: { titulo: string; valor: string; nota: string; alerta?: boolean; href: string }) {
   return (
-    <Link href={href} className="block min-w-0 bg-white p-4 hover:bg-verde-suave/40 sm:p-5">
+    <Link href={href} className="block min-w-0 bg-white p-4 hover:bg-azul-suave/40 sm:p-5">
       <span className="text-gris">{titulo}</span>
       <span className="cifra mt-1 block text-2xl leading-tight font-bold xl:text-3xl">{valor}</span>
       <span className={`block text-sm ${alerta ? "font-semibold text-rojo-tinta" : "text-gris"}`}>{nota}</span>
