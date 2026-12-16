@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/overpass";
+
+/* Palette from the Colombian road: green guide sign, yellow lane line, asphalt, Pasto's mist.
+   Overpass descends from Highway Gothic, the typeface of road signs. */
+@theme {
+  --font-sans: "Overpass Variable", system-ui, sans-serif;
+  --color-via: #0b5d3f;
+  --color-via-oscura: #084731;
+  --color-linea: #f6b900;
+  --color-asfalto: #1f2a26;
+  --color-gris: #56635d;
+  --color-borde: #d3dbd7;
+  --color-niebla: #f0f4f2;
+  --color-verde-suave: #dcf0e6;
+  --color-verde-tinta: #0b5d3f;
+  --color-amarillo-suave: #fdf0c8;
+  --color-amarillo-tinta: #6b4a00;
+  --color-rojo-suave: #fbe0dc;
+  --color-rojo-tinta: #a3271a;
+  --color-azul-suave: #dde9f7;
+  --color-azul-tinta: #1d4f8c;
+  --color-gris-suave: #e6ebe8;
+  --color-serie-1: #12805f;
+  --color-serie-2: #c98500;
+}
+
+@layer base {
+  body { @apply bg-niebla text-asfalto font-sans antialiased; }
+  h1, h2, h3 { @apply font-bold text-balance; }
+  a, button, input, select, textarea, summary { @apply outline-offset-2 focus-visible:outline-3 focus-visible:outline-azul-tinta; }
+  button, summary, select { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-60; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-borde bg-white px-4 pt-2.5 pb-2 text-base leading-tight font-semibold text-asfalto hover:bg-gris-suave; }
+  .btn-primario { @apply border-via bg-via text-white hover:bg-via-oscura; }
+  .btn-peligro { @apply border-rojo-tinta/40 text-rojo-tinta hover:bg-rojo-suave; }
+  .btn-corto { @apply px-3 pt-1.5 pb-1 text-sm; }
+  .entrada { @apply w-full rounded-md border border-gris/50 bg-white px-3 pt-2.5 pb-2 text-base leading-tight text-asfalto placeholder:text-gris/70; }
+  .entrada[aria-invalid="true"] { @apply border-rojo-tinta; }
+  .etiqueta { @apply mb-1 block text-sm font-semibold; }
+  .enlace { @apply font-semibold text-via underline decoration-via/30 underline-offset-4 hover:decoration-via; }
+  .cifra { font-variant-numeric: tabular-nums; }
+
+  /* Lists: a table on wide screens, one block per record on a phone. */
+  .tabla { @apply w-full border-collapse text-left; }
+  .tabla th { @apply border-b-2 border-asfalto/70 px-3 pb-1.5 text-sm font-semibold whitespace-nowrap text-gris; }
+  .tabla td { @apply border-b border-borde px-3 pt-3 pb-2.5 align-top; }
+  .tabla .der { @apply text-right whitespace-nowrap tabular-nums; }
+  .tabla tbody tr:hover { @apply bg-niebla/70; }
+  @media (max-width: 47.99rem) {
+    .tabla-movil thead { @apply sr-only; }
+    .tabla-movil, .tabla-movil tbody, .tabla-movil tr, .tabla-movil td { @apply block w-full; }
+    .tabla-movil tr { @apply border-b border-borde py-3; }
+    .tabla-movil td { @apply flex justify-between gap-4 border-0 px-0 py-1 text-right; }
+    .tabla-movil td::before { content: attr(data-titulo); @apply shrink-0 text-left text-sm text-gris; }
+    .tabla-movil td:first-child { @apply text-left text-lg; }
+    .tabla-movil td:first-child::before { content: none; }
+    .tabla-movil td:empty { @apply hidden; }
+  }
+}
+
+/* Printed documents: letter size, no screen furniture, rows never cut in half. */
+@page { size: letter; margin: 18mm 16mm; }
+@media print {
+  body { background: #fff; }
+  .no-imprimir { display: none !important; }
+  .hoja { box-shadow: none !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  tr, .no-cortar { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
